@@ -1,0 +1,25 @@
+# Core framework
+Django>=5.0,<6.0
+
+# Database support (default is SQLite, but add psycopg2 for PostgreSQL if needed)
+psycopg2-binary>=2.9.9   # Only if you deploy with PostgreSQL
+
+# Image handling (profile images resize)
+Pillow>=10.0.0
+
+# Machine Learning / Data Science (used earlier for AI scoring, categorization)
+scikit-learn>=1.4.0
+numpy>=1.26.0
+pandas>=2.2.0
+
+# Visualization (if you want to add charts/plots later for pitches/analytics)
+matplotlib>=3.8.0
+
+# Optional but recommended
+django-crispy-forms>=2.1       # clean Bootstrap form rendering
+crispy-bootstrap5>=0.7         # crispy-forms Bootstrap 5 support
+python-dotenv>=1.0.1           # manage environment variables
+gunicorn>=21.2.0               # for deployment (if using Linux server)
+
+# If you plan API integration in PitchHub
+djangorestframework>=3.15.0

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ pitch.title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .pitch-container {
+            margin-bottom: 30px;
+        }
+        .comment-box {
+            border: 1px solid #ddd;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            background: #fafafa;
+        }
+        .flagged {
+            color: red;
+            font-weight: bold;
+        }
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 6px 12px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pitch Information -->
+    <div class="pitch-container">
+        <h1>{{ pitch.title }}</h1>
+        <p>{{ pitch.description }}</p>
+
+        <!-- Thumbnail -->
+        {% if pitch.thumbnail %}
+            <img src="{{ pitch.thumbnail.url }}" width="300" alt="{{ pitch.title }} thumbnail">
+        {% endif %}
+
+        <!-- Video -->
+        {% if pitch.video %}
+            <video controls width="480">
+                <source src="{{ pitch.video.url }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        {% endif %}
+
+        <p>
+            Uploaded by <strong>{{ pitch.user.username }}</strong> 
+            on {{ pitch.created_at }}
+        </p>
+        <p>❤️ Likes: {{ pitch.likes_count }}</p>
+    </div>
+
+    <hr>
+
+    <!-- Comments Section -->
+    <h3>Comments</h3>
+    {% for comment in comments %}
+        <div class="comment-box">
+            <strong>{{ comment.user.username }}</strong> said:
+            <p>{{ comment.content }}</p>
+            <small>{{ comment.created_at }}</small><br>
+
+            {% if comment.flagged %}
+                <span class="flagged">
+                    ⚠️ This comment was flagged as toxic 
+                    (score: {{ comment.toxicity_score|floatformat:2 }})
+                </span>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p>No comments yet. Be the first to comment!</p>
+    {% endfor %}
+
+    <hr>
+
+    <!-- Comment Form -->
+    {% if user.is_authenticated %}
+        <h4>Add a Comment</h4>
+        <form method="post" action="{% url 'add_comment' pitch.id %}">
+            {% csrf_token %}
+            <textarea name="content" rows="3" required></textarea>
+            <button type="submit">Post Comment</button>
+        </form>
+    {% else %}
+        <p>
+            <a href="{% url 'login' %}?next={% url 'pitch_detail' pitch.pk %}">Log in</a> 
+            to comment.
+        </p>
+    {% endif %}
+
+    <hr>
+    <p><a href="{% url 'pitch_list' %}">⬅ Back to All Pitches</a></p>
+
+</body>
+</html>

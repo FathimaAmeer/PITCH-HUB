@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome to PitchHub 🎥</title>
+</head>
+<body>
+    <h1>Welcome to PitchHub 🎥</h1>
+
+    {% if user.is_authenticated %}
+        <p>Hello, <strong>{{ user.username }}</strong>!</p>
+        <p><a href="{% url 'profile' %}">Go to Profile</a></p>
+        <p><a href="{% url 'logout' %}">Logout</a></p>
+        <p><a href="{% url 'pitch_list' %}">View All Pitches</a></p>
+    {% else %}
+        <p>Welcome, Guest! Please <a href="{% url 'login' %}">Login</a> or 
+        <a href="{% url 'register' %}">Register</a>.</p>
+    {% endif %}
+</body>
+</html>

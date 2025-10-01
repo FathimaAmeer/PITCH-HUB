@@ -1,0 +1,29 @@
+# Python
+*.pyc
+_pycache_/
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+*.log
+
+# Django
+*.pot
+*.pyc
+db.sqlite3
+/staticfiles/
+/media/
+pitch_videos/
+
+# Virtual environment
+venv/
+env/
+ENV/
+*.egg-info/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+

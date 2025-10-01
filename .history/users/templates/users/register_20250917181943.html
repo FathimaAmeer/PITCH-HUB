@@ -1,0 +1,66 @@
+<form method="post" novalidate>
+  {% csrf_token %}
+
+  <!-- Username -->
+  <div class="mb-3">
+    <label for="id_username" class="form-label">Username</label>
+    <input type="text" name="username" id="id_username" 
+           class="form-control form-control-lg {% if form.username.errors %}is-invalid{% endif %}" 
+           placeholder="Enter username" required>
+
+    {% if form.username.errors %}
+      <div class="invalid-feedback">
+        {{ form.username.errors.0 }}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Email -->
+  <div class="mb-3">
+    <label for="id_email" class="form-label">Email</label>
+    <input type="email" name="email" id="id_email" 
+           class="form-control form-control-lg {% if form.email.errors %}is-invalid{% endif %}" 
+           placeholder="Enter email" required>
+
+    {% if form.email.errors %}
+      <div class="invalid-feedback">
+        {{ form.email.errors.0 }}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Password -->
+  <div class="mb-3">
+    <label for="id_password1" class="form-label">Password</label>
+    <input type="password" name="password1" id="id_password1" 
+           class="form-control form-control-lg {% if form.password1.errors %}is-invalid{% endif %}" 
+           placeholder="Enter password" required>
+
+    {% if form.password1.errors %}
+      <div class="invalid-feedback">
+        {{ form.password1.errors.0 }}
+      </div>
+    {% else %}
+      <div class="form-text">At least 8 characters, not too common, not fully numeric.</div>
+    {% endif %}
+  </div>
+
+  <!-- Confirm Password -->
+  <div class="mb-4">
+    <label for="id_password2" class="form-label">Confirm Password</label>
+    <input type="password" name="password2" id="id_password2" 
+           class="form-control form-control-lg {% if form.password2.errors %}is-invalid{% endif %}" 
+           placeholder="Re-enter password" required>
+
+    {% if form.password2.errors %}
+      <div class="invalid-feedback">
+        {{ form.password2.errors.0 }}
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Submit -->
+  <button type="submit" class="btn btn-primary w-100 btn-lg rounded-pill">
+    Create Account
+  </button>
+</form>

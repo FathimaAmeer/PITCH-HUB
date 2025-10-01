@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ pitch.title }}</title>
+</head>
+<body>
+    <h1>{{ pitch.title }}</h1>
+    <p>{{ pitch.description }}</p>
+
+    {% if pitch.thumbnail %}
+        <img src="{{ pitch.thumbnail.url }}" width="300">
+    {% endif %}
+
+    {% if pitch.video %}
+        <video controls width="480">
+            <source src="{{ pitch.video.url }}" type="video/mp4">
+        </video>
+    {% endif %}
+
+    <p>Uploaded by {{ pitch.user.username }} | Likes: {{ pitch.likes_count }}</p>
+
+    <hr>
+
+    <h3>Comments</h3>
+    {% for comment in comments %}
+        <div style="margin-bottom:10px;">
+            <strong>{{ comment.user.username }}</strong>: {{ comment.content }}
+            <br>
+            <small>{{ comment.created_at }}</small>
+        </div>
+    {% empty %}
+        <p>No comments yet.</p>
+    {% endfor %}
+
+    <hr>
+
+    {% if user.is_authenticated %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Add Comment</button>
+        </form>
+    {% else %}
+        <p><a href="{% url 'login' %}">Log in</a> to comment.</p>
+    {% endif %}
+
+    <p><a href="{% url 'pitch_list' %}">⬅ Back to all pitches</a></p>
+</body>
+</html>

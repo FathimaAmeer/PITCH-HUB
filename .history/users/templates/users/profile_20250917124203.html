@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile - PitchHub</title>
+</head>
+<body>
+    <h2>Welcome, {{ user.username }}</h2>
+    <p>Email: {{ user.email }}</p>
+    <p><a href="{% url 'logout' %}">Logout</a></p>
+    <p><a href="{% url 'pitch_list' %}">View Pitches</a></p>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile - PitchHub{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm p-4">
+      <h3 class="mb-3">Edit Profile</h3>
+
+      <div class="text-center mb-3">
+        {% if profile and profile.profile_image %}
+          <img src="{{ profile.profile_image.url }}" class="rounded-circle mb-3"
+               style="width:120px;height:120px;object-fit:cover;">
+        {% else %}
+          <img src="{% static 'images/default_profile.png' %}" class="rounded-circle mb-3"
+               style="width:120px;height:120px;object-fit:cover;">
+        {% endif %}
+      </div>
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          {{ user_form.first_name.label_tag }} 
+          {{ user_form.first_name }}
+          {% for err in user_form.first_name.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ user_form.last_name.label_tag }} 
+          {{ user_form.last_name }}
+          {% for err in user_form.last_name.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ user_form.email.label_tag }}
+          {{ user_form.email }}
+          {% for err in user_form.email.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+        </div>
+
+        <div class="mb-3">
+          {{ profile_form.profile_image.label_tag }}
+          {{ profile_form.profile_image }}
+          {% for err in profile_form.profile_image.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+          <div class="form-text">Accepts image files. Max recommended size 2MB.</div>
+        </div>
+
+        <div class="mb-3">
+          {{ profile_form.bio.label_tag }}
+          {{ profile_form.bio }}
+          {% for err in profile_form.bio.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+        </div>
+
+        <button type="submit" class="btn btn-success">Save Changes</button>
+        <a href="{% url 'users:profile' %}" class="btn btn-outline-secondary ms-2">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

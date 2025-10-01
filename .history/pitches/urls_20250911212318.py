@@ -1,0 +1,16 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    # Show all pitches
+    path('', views.pitch_list, name='pitch_list'),
+
+    # Create a new pitch
+    path('create/', views.create_pitch, name='create_pitch'),
+
+    # Like / Unlike
+    path('like/<int:pk>/', views.toggle_like, name='toggle_like'),
+
+    # Pitch detail page (with comments)
+    path('<int:pk>/', views.pitch_detail, name='pitch_detail'),
+]

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}PitchHub Home{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 80vh;">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-lg border-0 rounded-4">
+      <div class="card-body text-center p-5">
+        <h1 class="fw-bold mb-3 text-primary">Welcome to PitchHub 🎥</h1>
+
+        {% if user.is_authenticated %}
+          <p class="lead">Hello, <strong>{{ user.username }}</strong> 👋</p>
+          <a href="{% url 'users:profile' %}" class="btn btn-outline-primary btn-lg rounded-pill m-2">
+            Go to Profile
+          </a>
+          <a href="{% url 'pitch_list' %}" class="btn btn-primary btn-lg rounded-pill m-2">
+            View All Pitches
+          </a>
+        {% else %}
+          <p class="lead">Join PitchHub today and share your ideas with the world 🚀</p>
+          <a href="{% url 'login' %}" class="btn btn-outline-dark btn-lg rounded-pill m-2">
+            Login
+          </a>
+          <a href="{% url 'users:register' %}" class="btn btn-success btn-lg rounded-pill m-2">
+            Register
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

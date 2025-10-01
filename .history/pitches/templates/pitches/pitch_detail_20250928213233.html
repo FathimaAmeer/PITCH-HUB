@@ -1,0 +1,138 @@
+{% load static %}
+{% extends "base.html" %}
+{% block title %}{{ pitch.title }} - PitchHub{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Pitch Card -->
+    <div class="card mb-4 shadow-sm">
+        <div class="row g-0">
+            <div class="col-md-4">
+                <!-- Thumbnail or default -->
+                {% if pitch.thumbnail %}
+                    <img src="{{ pitch.thumbnail.url }}" class="img-fluid rounded-start h-100 w-100 object-fit-cover" alt="{{ pitch.title }} thumbnail">
+                {% else %}
+                    <img src="{% static 'img/default_thumbnail.png' %}" class="img-fluid rounded-start h-100 w-100 object-fit-cover" alt="default thumbnail">
+                {% endif %}
+            </div>
+
+            <div class="col-md-8">
+                <div class="card-body">
+                    <h1 class="card-title">{{ pitch.title }}</h1>
+
+                    <!-- Category -->
+                    {% if pitch.category %}
+                        <p class="mb-1"><strong>📂 Category:</strong> {{ pitch.category }}</p>
+                    {% endif %}
+
+                    <p class="card-text">{{ pitch.description }}</p>
+
+                    <!-- Video (show below content with poster if thumbnail exists) -->
+                    {% if pitch.video %}
+                        <div class="ratio ratio-16x9 mb-3">
+                            <video controls {% if pitch.thumbnail %} poster="{{ pitch.thumbnail.url }}" {% endif %}>
+                                <source src="{{ pitch.video.url }}" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                    {% endif %}
+
+                    <!-- Scores row -->
+                    <div class="mb-3">
+                        <!-- AI Score -->
+                        <span class="me-2">
+                            <strong>AI Score (0–10):</strong>
+                            {% if pitch.ai_score is not None %}
+                                {% if pitch.ai_score|floatformat:2|float >= 8 %}
+                                    <span class="badge bg-success">{{ pitch.ai_score|floatformat:2 }}</span>
+                                {% elif pitch.ai_score|floatformat:2|float >= 6 %}
+                                    <span class="badge bg-warning text-dark">{{ pitch.ai_score|floatformat:2 }}</span>
+                                {% else %}
+                                    <span class="badge bg-danger">{{ pitch.ai_score|floatformat:2 }}</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </span>
+
+                        <!-- Human Score -->
+                        <span class="me-2">
+                            <strong>Human Score (0–10):</strong>
+                            {% if pitch.human_score is not None %}
+                                {% if pitch.human_score|floatformat:2|float >= 8 %}
+                                    <span class="badge bg-success">{{ pitch.human_score|floatformat:2 }}</span>
+                                {% elif pitch.human_score|floatformat:2|float >= 6 %}
+                                    <span class="badge bg-warning text-dark">{{ pitch.human_score|floatformat:2 }}</span>
+                                {% else %}
+                                    <span class="badge bg-danger">{{ pitch.human_score|floatformat:2 }}</span>
+                                {% endif %}
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </span>
+                    </div>
+
+                    <p class="text-muted mb-1">
+                        Uploaded by <strong>{{ pitch.user.username }}</strong> on {{ pitch.created_at|date:"M d, Y" }}
+                    </p>
+
+                    <p>❤️ Likes: <span class="badge bg-primary">{{ pitch.likes_count }}</span></p>
+
+                    <a href="{% url 'pitch_list' %}" class="btn btn-outline-secondary btn-sm">⬅ Back to All Pitches</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comments Section -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h3 class="mb-0">Comments</h3>
+        </div>
+        <div class="card-body">
+            {% for comment in comments %}
+                <div class="border rounded p-3 mb-3 bg-white">
+                    <strong>{{ comment.user.username }}</strong> said:
+                    <p class="mb-1">{{ comment.content }}</p>
+                    <small class="text-muted">{{ comment.created_at }}</small><br>
+
+                    {% if comment.is_toxic %}
+                        <span class="badge bg-danger mt-2">
+                            ⚠️ Flagged as toxic
+                            {% if comment.toxicity_score %}
+                                (score: {{ comment.toxicity_score|floatformat:2 }})
+                            {% endif %}
+                        </span>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p class="text-muted">No comments yet. Be the first to comment!</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Comment Form -->
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4 class="mb-0">Add a Comment</h4>
+        </div>
+        <div class="card-body">
+            {% if user.is_authenticated %}
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary">Post Comment</button>
+                </form>
+            {% else %}
+                <p>
+                    <a href="{% url 'login' %}?next={% url 'pitch_detail' pitch.pk %}" class="btn btn-outline-primary">
+                        Log in
+                    </a> to comment.
+                </p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

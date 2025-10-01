@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Profile - PitchHub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-lg border-0 rounded-3 text-center p-4">
+      {% if profile and profile.profile_image %}
+        <img src="{{ profile.profile_image.url }}" class="rounded-circle mb-3"
+             style="width:120px; height:120px; object-fit:cover;">
+      {% else %}
+        <img src="{% static 'images/default_profile.png' %}" class="rounded-circle mb-3"
+             style="width:120px; height:120px; object-fit:cover;">
+      {% endif %}
+
+      <h3 class="fw-bold mb-1">{{ user.username|capfirst }}</h3>
+      <p class="text-muted mb-3">{{ user.email }}</p>
+
+      <div class="d-flex justify-content-center gap-2">
+        <a href="{% url 'users:edit_profile' %}" class="btn btn-primary btn-sm">Edit Profile</a>
+        <a href="{% url 'users:change_password' %}" class="btn btn-warning btn-sm">Change Password</a>
+        <a href="{% url 'users:delete_account' %}" class="btn btn-danger btn-sm">Delete Account</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Optional: show profile stats -->
+<div class="container mt-4">
+  <h4>Your Stats</h4>
+  <ul class="list-group">
+    <li class="list-group-item">Total Pitches: {{ profile.total_pitches }}</li>
+    <li class="list-group-item">Total Likes Received: {{ profile.total_likes_received }}</li>
+    <li class="list-group-item">Total Comments: {{ profile.total_comments }}</li>
+    <li class="list-group-item">Average AI Score: 
+      {% if profile.average_ai_score %}{{ profile.average_ai_score }}{% else %}N/A{% endif %}
+    </li>
+  </ul>
+</div>
+{% endblock %}

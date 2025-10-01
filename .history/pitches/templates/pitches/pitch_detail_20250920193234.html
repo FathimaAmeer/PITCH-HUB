@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}{{ pitch.title }} - PitchHub{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+
+    <!-- Pitch Card -->
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h1 class="card-title">{{ pitch.title }}</h1>
+            <p class="card-text">{{ pitch.description }}</p>
+
+            <!-- Thumbnail -->
+            {% if pitch.thumbnail %}
+                <img src="{{ pitch.thumbnail.url }}" class="img-fluid rounded mb-3" alt="{{ pitch.title }} thumbnail">
+            {% endif %}
+
+            <!-- Video -->
+            {% if pitch.video %}
+                <div class="ratio ratio-16x9 mb-3">
+                    <video controls>
+                        <source src="{{ pitch.video.url }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            {% endif %}
+
+            <p class="text-muted">
+                Uploaded by <strong>{{ pitch.user.username }}</strong> on {{ pitch.created_at }}
+            </p>
+            <p>❤️ Likes: <span class="badge bg-primary">{{ pitch.likes_count }}</span></p>
+
+            <a href="{% url 'pitch_list' %}" class="btn btn-outline-secondary btn-sm">⬅ Back to All Pitches</a>
+        </div>
+    </div>
+
+    <!-- Comments Section -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header">
+            <h3 class="mb-0">Comments</h3>
+        </div>
+        <div class="card-body">
+            {% for comment in comments %}
+                <div class="border rounded p-3 mb-3 bg-white">
+                    <strong>{{ comment.user.username }}</strong> said:
+                    <p class="mb-1">{{ comment.content }}</p>
+                    <small class="text-muted">{{ comment.created_at }}</small><br>
+
+                    {% if comment.is_toxic %}
+                        <span class="badge bg-danger mt-2">
+                            ⚠️ Flagged as toxic
+                            {% if comment.toxicity_score %}
+                                (score: {{ comment.toxicity_score|floatformat:2 }})
+                            {% endif %}
+                        </span>
+                    {% endif %}
+                </div>
+            {% empty %}
+                <p class="text-muted">No comments yet. Be the first to comment!</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Comment Form -->
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4 class="mb-0">Add a Comment</h4>
+        </div>
+        <div class="card-body">
+            {% if user.is_authenticated %}
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-primary">Post Comment</button>
+                </form>
+            {% else %}
+                <p>
+                    <a href="{% url 'login' %}?next={% url 'pitch_detail' pitch.pk %}" class="btn btn-outline-primary">
+                        Log in
+                    </a> to comment.
+                </p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}

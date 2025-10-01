@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Pitches</title>
+</head>
+<body>
+    <h1>All Pitches</h1>
+
+    {% if pitches %}
+        {% for pitch in pitches %}
+            <div style="border:1px solid #ddd; padding:12px; margin:12px 0;">
+                <!-- Link pitch title to detail page -->
+                <h2><a href="{% url 'pitch_detail' pitch.pk %}">{{ pitch.title }}</a></h2>
+                <p>{{ pitch.description }}</p>
+
+                {% if pitch.thumbnail %}
+                    <img src="{{ pitch.thumbnail.url }}" alt="{{ pitch.title }} thumbnail"
+                         style="max-width:320px; display:block; margin-bottom:10px;">
+                {% endif %}
+
+                {% if pitch.video %}
+                    <video controls width="480" style="max-width:100%;">
+                        <source src="{{ pitch.video.url }}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                {% endif %}
+
+                <p>By {{ pitch.user.username }} on {{ pitch.created_at }}</p>
+
+                <!-- Like/Unlike form -->
+                <form action="{% url 'toggle_like' pitch.pk %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    {% if user.is_authenticated %}
+                        {% if user in pitch.likes.all %}
+                            <button type="submit">💔 Unlike</button>
+                        {% else %}
+                            <button

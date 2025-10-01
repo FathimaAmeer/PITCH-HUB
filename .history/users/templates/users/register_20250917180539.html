@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-lg-5 col-md-7">
+    <div class="card shadow-lg border-0 rounded-4">
+      <div class="card-header bg-gradient bg-primary text-white text-center py-3 rounded-top-4">
+        <h2 class="mb-0">Join PitchHub 🚀</h2>
+      </div>
+      <div class="card-body p-4 bg-light">
+        <form method="post" novalidate>
+          {% csrf_token %}
+
+          <!-- Username -->
+          <div class="mb-3">
+            <label for="id_username" class="form-label fw-bold">👤 Username</label>
+            <input type="text" name="username" id="id_username" class="form-control form-control-lg" placeholder="Enter username" required>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label for="id_email" class="form-label fw-bold">📧 Email</label>
+            <input type="email" name="email" id="id_email" class="form-control form-control-lg" placeholder="Enter email" required>
+          </div>
+
+          <!-- Password -->
+          <div class="mb-3">
+            <label for="id_password1" class="form-label fw-bold">🔑 Password</label>
+            <input type="password" name="password1" id="id_password1" class="form-control form-control-lg" placeholder="Enter password" required>
+            <div class="form-text text-muted">
+              Must be at least 8 characters, not too common, and not entirely numeric.
+            </div>
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="mb-4">
+            <label for="id_password2" class="form-label fw-bold">✅ Confirm Password</label>
+            <input type="password" name="password2" id="id_password2" class="form-control form-control-lg" placeholder="Re-enter password" required>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-success w-100 btn-lg shadow-sm">
+            Create Account
+          </button>
+        </form>
+      </div>
+      <div class="card-footer text-center bg-white rounded-bottom-4">
+        <p class="mb-0">Already have an account? 
+          <a href="{% url 'login' %}" class="fw-bold text-decoration-none text-primary">Login here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

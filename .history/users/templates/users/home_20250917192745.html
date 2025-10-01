@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}PitchHub - Welcome{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="text-center text-white d-flex align-items-center justify-content-center"
+         style="height: 90vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('{% static "images/startup-hero.jpg" %}') no-repeat center center/cover;">
+  <div>
+    <h1 class="display-4 fw-bold">Welcome to PitchHub 🎥</h1>
+    <p class="lead mb-4">Share your startup pitch with the world and take your ideas to the next level 🚀</p>
+    
+    {% if user.is_authenticated %}
+      <a href="{% url 'users:profile' %}" class="btn btn-light btn-lg rounded-pill m-2">Go to Profile</a>
+      <a href="{% url 'pitch_list' %}" class="btn btn-primary btn-lg rounded-pill m-2">View All Pitches</a>
+    {% else %}
+      <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg rounded-pill m-2">Login</a>
+      <a href="{% url 'users:register' %}" class="btn btn-success btn-lg rounded-pill m-2">Register</a>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Keep the About / Features / CTA sections as we already made -->
+{% endblock %}

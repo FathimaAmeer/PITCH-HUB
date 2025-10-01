@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-body p-4">
+                <h2 class="mb-4 text-center text-primary">Login to PitchHub</h2>
+
+                <!-- Django’s built-in login form -->
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+
+                <hr>
+
+                <div class="text-center">
+                    <small class="text-muted">
+                        Don’t have an account? 
+                        <a href="{% url 'register' %}" class="text-decoration-none">Register here</a>.
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

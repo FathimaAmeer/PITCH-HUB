@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-body p-4">
+                <h2 class="mb-4 text-center text-success">👤 Profile</h2>
+
+                <div class="mb-3">
+                    <h4 class="text-primary">Welcome, {{ user.username }}!</h4>
+                    <p><strong>Email:</strong> {{ user.email }}</p>
+                    <p><strong>Joined:</strong> {{ user.date_joined|date:"F j, Y" }}</p>
+                    <p><strong>Last login:</strong> {{ user.last_login|date:"F j, Y, g:i a" }}</p>
+                </div>
+
+                <hr>
+
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'pitch_list' %}" class="btn btn-outline-primary">🎥 View All Pitches</a>
+                    <a href="{% url 'logout' %}" class="btn btn-danger">🚪 Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

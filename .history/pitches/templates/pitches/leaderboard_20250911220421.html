@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard - Top Pitches</title>
+</head>
+<body>
+    <h1>Leaderboard — Top Pitches</h1>
+
+    {% if page_obj.object_list %}
+        <ol start="{{ page_obj.start_index }}">
+        {% for pitch in page_obj %}
+            <li style="margin-bottom:18px; border:1px solid #ddd; padding:12px;">
+                <h2>
+                    <a href="{% url 'pitch_detail' pitch.pk %}">{{ pitch.title }}</a>
+                </h2>
+
+                <p>{{ pitch.description|truncatechars:200 }}</p>
+
+                {% if pitch.thumbnail %}
+                    <img src="{{ pitch.thumbnail.url }}" alt="thumb" style="max-width:200px; display:block;">
+                {% endif %}
+
+                <p>
+                    <strong>Score:</strong> {{ pitch.score }}
+                    &nbsp;|&nbsp;<strong>Likes:</strong> {{ pitch.likes_count }}
+                    &nbsp;|&nbsp;<strong>Comments:</strong> {{ pitch.comments_count }}
+                </p>
+
+                <p><a href="{% url 'pitch_detail' pitch.pk %}">View</a> • Uploaded by {{ pitch.user.username }}</p>
+            </li>
+        {% endfor %}
+        </ol>
+
+        <!-- Pagination -->
+        <div>
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">« Prev</a>
+            {% endif %}
+
+            <span> Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }} </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Next »</a>
+            {% endif %}
+        </div>
+
+    {% else %}
+        <p>No pitches to show on the leaderboard.</p>
+    {% endif %}
+
+    <p><a href="{% url 'pitch_list' %}">⬅ Back to All Pitches</a></p>
+</body>
+</html>

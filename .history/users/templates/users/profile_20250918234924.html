@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Profile - PitchHub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-lg border-0 rounded-3">
+      <div class="card-body text-center p-4">
+        
+        <!-- Placeholder Profile Image -->
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+             alt="Profile Image"
+             class="rounded-circle mb-3"
+             style="width:100px; height:100px; object-fit:cover;">
+        
+        <h3 class="fw-bold mb-2">{{ user.username|capfirst }}</h3>
+        <p class="text-muted mb-3">{{ user.email }}</p>
+        
+        <!-- Actions -->
+        <a href="{% url 'pitch_list' %}" class="btn btn-primary btn-sm me-2">View My Pitches</a>
+        <a href="#" class="btn btn-outline-secondary btn-sm">Edit Profile</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

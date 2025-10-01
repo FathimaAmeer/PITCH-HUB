@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}All Pitches - PitchHub{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold">All Pitches</h2>
+  <div>
+    <a href="{% url 'leaderboard' %}" class="btn btn-outline-primary btn-sm me-2">
+      🏆 View Leaderboard
+    </a>
+    <a href="{% url 'create_pitch' %}" class="btn btn-success btn-sm">
+      ➕ Upload New Pitch
+    </a>
+  </div>
+</div>
+
+<div class="row">
+  {% if pitches %}
+    {% for pitch in pitches %}
+    <div class="col-md-6 col-lg-4 mb-4">
+      <div class="card h-100 shadow-sm border-0">
+        <!-- Thumbnail (default fallback) -->
+        {% if pitch.thumbnail %}
+          <img src="{{ pitch.thumbnail.url }}" class="card-img-top" alt="{{ pitch.title }}">
+        {% else %}
+          <img src="{% static 'img/default_thumbnail.png' %}" class="card-img-top" alt="default thumbnail">
+        {% endif %}
+
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title mb-1">
+            <a href="{% url 'pitch_detail' pitch.pk %}" class="text-decoration-none">
+              {{ pitch.title }}
+            </a>
+          </h5>
+          <p class="card-text text-muted mb-2">{{ pitch.description|truncatewords:20 }}</p>
+
+          <!-- Category -->
+          {% if pitch.category %}
+            <p class="mb-1"><strong>📂 Category:</strong> {{ pitch.category }}</p>
+          {% endif %}
+
+          <!-- Scores badges -->
+          <div class="mb-2">
+            <!-- AI -->
+            <small class="me-2">
+              <strong>AI:</strong>
+              {% if pitch.ai_score is not None %}
+                {% if pitch.ai_score >= 8 %}
+                  <span class="badge bg-success">{{ pitch.ai_score|floatformat:2 }}</span>
+                {% elif pitch.ai_score >= 6 %}
+                  <span class="badge bg-warning text-dark">{{ pitch.ai_score|floatformat:2 }}</span>
+                {% else %}
+                  <span class="badge bg-danger">{{ pitch.ai_score|floatformat:2 }}</span>
+                {% endif %}
+              {% else %}
+                <span class="text-muted">-</span>
+              {% endif %}
+            </small>
+
+            <!-- Human -->
+            <small>
+              <strong>Human:</strong>
+              {% if pitch.human_score is not None %}
+                {% if pitch.human_score >= 8 %}
+                  <span class="badge bg-success">{{ pitch.human_score|floatformat:2 }}</span>
+                {% elif pitch.human_score >= 6 %}
+                  <span class="badge bg-warning text-dark">{{ pitch.human_score|floatformat:2 }}</span>
+                {% else %}
+                  <span class="badge bg-danger">{{ pitch.human_score|floatformat:2 }}</span>
+                {% endif %}
+              {% else %}
+                <span class="text-muted">-</span>
+              {% endif %}
+            </small>
+          </div>
+
+          <p class="small text-muted mb-2">
+            By <strong>{{ pitch.user.username }}</strong> on {{ pitch.created_at|date:"M d, Y" }}
+          </p>
+
+          <!-- Like/Unlike and likes count -->
+          <div class="mt-auto d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center">
+              <form action="{% url 'toggle_like' pitch.pk %}" method="post" class="me-2">
+                {% csrf_token %}
+                {% if user.is_authenticated %}
+                  {% if user in pitch.likes.all %}
+                    <button type="submit" class="btn btn-sm btn-outline-danger">💔 Unlike</button>
+                  {% else %}
+                    <button type="submit" class="btn btn-sm btn-outline-primary">❤️ Like</button>
+                  {% endif %}
+                {% else %}
+                  <a href="{% url 'login' %}?next={% url 'pitch_list' %}" class="btn btn-sm btn-outline-secondary">
+                    Login to like
+                  </a>
+                {% endif %}
+              </form>
+              <span class="text-muted">{{ pitch.likes_count }} like{{ pitch.likes_count|pluralize }}</span>
+            </div>
+
+            <!-- small video indicator -->
+            <div>
+              {% if pitch.video %}
+                <span class="badge bg-secondary">▶ Video</span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-center text-muted">No pitches uploaded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}PitchHub - Welcome{% endblock %}
+
+{% block content %}
+<!-- Hero Section with Parallax -->
+<section 
+  class="d-flex align-items-center justify-content-center text-center text-white"
+  style="
+    background: url('{% static 'images/parallax-bg.jpg' %}') no-repeat center center/cover;
+    background-attachment: fixed;  /* Parallax effect */
+    height: 100vh;
+    position: relative;
+  "
+>
+  <!-- Overlay -->
+  <div style="position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.55);"></div>
+
+  <!-- Hero Content -->
+  <div class="container position-relative">
+    <h1 class="display-3 fw-bold text-light mb-3">
+      Welcome to <span class="text-primary">PitchHub 🎥</span>
+    </h1>
+    <p class="lead fs-4 text-light mb-4">
+      <strong>Share your startup pitch with the world</strong> and 
+      <span class="text-warning">take your ideas to the next level 🚀</span>
+    </p>
+    <div>
+      <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg me-3">Login</a>
+      <a href="{% url 'users:register' %}" class="btn btn-success btn-lg">Register</a>
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="py-5 bg-light">
+  <div class="container text-center">
+    <h2 class="fw-bold mb-4">Why PitchHub?</h2>
+    <p class="lead text-muted">
+      PitchHub is a platform where startups meet investors and innovators collaborate. 
+      Share your ideas, get feedback, and connect with the right audience.
+    </p>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h5 class="fw-bold">🎤 Pitch Ideas</h5>
+            <p class="text-muted">Upload and showcase your startup pitches to a global community of entrepreneurs and investors.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h5 class="fw-bold">💬 Get Feedback</h5>
+            <p class="text-muted">Engage with peers, mentors, and investors to refine your idea with constructive feedback.</p>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-body">
+            <h5 class="fw-bold">🌍 Connect Globally</h5>
+            <p class="text-muted">Build connections with investors, collaborators, and entrepreneurs across the world.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-5 bg-primary text-white text-center">
+  <div class="container">
+    <h2 class="fw-bold">Ready to pitch your idea?</h2>
+    <p class="lead">Join PitchHub today and take the first step towards turning your vision into reality.</p>
+    <a href="{% url 'users:register' %}" class="btn btn-light btn-lg">Get Started</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="py-4 bg-dark text-white text-center">
+  <div class="container">
+    <p class="mb-0">&copy; 2025 PitchHub. All rights reserved.</p>
+  </div>
+</footer>
+{% endblock %}

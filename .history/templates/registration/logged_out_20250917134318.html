@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 rounded-3 text-center">
+            <div class="card-body p-5">
+                <h2 class="text-danger mb-3">🚪 You’ve Logged Out</h2>
+                <p class="lead">Thank you for using <strong>PitchHub 🎥</strong>. We hope to see you back soon!</p>
+
+                <hr class="my-4">
+
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="{% url 'login' %}" class="btn btn-success">🔑 Log In Again</a>
+                    <a href="{% url 'home' %}" class="btn btn-outline-primary">🏠 Go to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ pitch.title }}</title>
+</head>
+<body>
+    <h1>{{ pitch.title }}</h1>
+    <p>{{ pitch.description }}</p>
+
+    <!-- Thumbnail -->
+    {% if pitch.thumbnail %}
+        <img src="{{ pitch.thumbnail.url }}" width="300" alt="{{ pitch.title }} thumbnail">
+    {% endif %}
+
+    <!-- Video -->
+    {% if pitch.video %}
+        <video controls width="480">
+            <source src="{{ pitch.video.url }}" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    {% endif %}
+
+    <p>Uploaded by <strong>{{ pitch.user.username }}</strong> on {{ pitch.created_at }}</p>
+    <p>❤️ Likes: {{ pitch.likes_count }}</p>
+
+    <hr>
+
+    <!-- Comments Section -->
+    <h3>Comments</h3>
+    {% for comment in comments %}
+        <div style="border:1px solid #ddd; padding:10px; margin:8px 0;">
+            <strong>{{ comment.user.username }}</strong> said:
+            <p>{{ comment.content }}</p>
+            <small>{{ comment.created_at }}</small>
+        </div>
+    {% empty %}
+        <p>No comments yet. Be the first to comment!</p>
+    {% endfor %}
+
+    <hr>
+
+    <!-- Comment Form -->
+    {% if user.is_authenticated %}
+        <h4>Add a Comment</h4>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Post Comment</button>
+        </form>
+    {% else %}
+        <p><a href="{% url 'login' %}?next={% url 'pitch_detail' pitch.pk %}">Log in</a> to comment.</p>
+    {% endif %}
+
+    <hr>
+    <p><a href="{% url 'pitch_list' %}">⬅ Back to All Pitches</a></p>
+</body>
+</html>

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-lg border-0 rounded-3">
+            <div class="card-body p-5">
+                <!-- Page Title -->
+                <h2 class="text-center text-primary mb-4">🔑 Login to PitchHub</h2>
+
+                <!-- Show error messages -->
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <strong>Oops!</strong> Invalid username or password.
+                    </div>
+                {% endif %}
+
+                <!-- Login form -->
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label">Username</label>
+                        {{ form.username }}
+                    </div>
+                    <div class="mb-3">
+                        <label for="id_password" class="form-label">Password</label>
+                        {{ form.password }}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                </form>
+
+                <!-- Divider -->
+                <hr class="my-4">
+
+                <!-- Register link -->
+                <p class="text-center">
+                    Don’t have an account? 
+                    <a href="{% url 'register' %}" class="text-decoration-none text-success">
+                        Register here
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Leaderboard - PitchHub{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold">🏆 Leaderboard — Top Pitches</h2>
+  <a href="{% url 'pitch_list' %}" class="btn btn-outline-secondary btn-sm">⬅ Back to All Pitches</a>
+</div>
+
+{% if page_obj.object_list %}
+<div class="row">
+  {% for pitch in page_obj %}
+  <div class="col-md-6 col-lg-4 mb-4">
+    <div class="card h-100 shadow-sm border-0">
+      
+      <!-- Thumbnail -->
+      {% if pitch.thumbnail %}
+        <img src="{{ pitch.thumbnail.url }}" class="card-img-top" alt="{{ pitch.title }}">
+      {% endif %}
+      
+      <div class="card-body">
+        <h5 class="card-title">
+          {{ forloop.counter0|add:page_obj.start_index }}. 
+          <a href="{% url 'pitch_detail' pitch.pk %}" class="text-decoration-none">
+            {{ pitch.title }}
+          </a>
+        </h5>
+
+        <p class="card-text text-muted">
+          {{ pitch.description|truncatewords:20 }}
+        </p>
+
+        <!-- Scores -->
+        <p class="small text-muted">
+          <strong>AI Score:</strong> {{ pitch.ai_score|default:"-" }} <br>
+          <strong>Human Score:</strong> {{ pitch.human_score|default:"-" }} <br>
+          <strong>Engagement Score:</strong> {{ pitch.engagement_score }} <br>
+          <strong>Final Score:</strong> {{ pitch.final_score }} <br>
+          <strong>Likes:</strong> {{ pitch.likes_count }} &nbsp;|&nbsp;
+          <strong>Comments:</strong> {{ pitch.comments_count }}
+        </p>
+
+        <a href="{% url 'pitch_detail' pitch.pk %}" class="btn btn-primary btn-sm">View Pitch</a>
+      </div>
+
+      <div class="card-footer bg-white small text-muted">
+        Uploaded by <strong>{{ pitch.user.username }}</strong>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- Pagination -->
+<nav aria-label="Leaderboard pagination">
+  <ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">« Prev</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">« Prev</span></li>
+    {% endif %}
+
+    <li class="page-item disabled">
+      <span class="page-link">
+        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+      </span>
+    </li>
+
+    {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next »</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Next »</span></li>
+    {% endif %}
+  </ul>
+</nav>
+
+{% else %}
+  <p class="text-center text-muted">No pitches to show on the leaderboard.</p>
+{% endif %}
+{% endblock %}
