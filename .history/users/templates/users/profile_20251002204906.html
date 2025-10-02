@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Profile - PitchHub{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 90vh;">
+  <div class="col-md-8 col-lg-7">
+    <div class="card shadow-lg border-0 rounded-4 p-4 text-center">
+
+      <!-- Profile Image -->
+      {% if profile and profile.profile_image %}
+        <img src="{{ profile.profile_image.url }}" class="rounded-circle mb-3 shadow"
+             style="width:120px; height:120px; object-fit:cover;">
+      {% else %}
+        <img src="{% static 'images/default_profile.png' %}" class="rounded-circle mb-3 shadow"
+             style="width:120px; height:120px; object-fit:cover;">
+      {% endif %}
+
+      <h3 class="fw-bold mb-1">{{ user.username|capfirst }}</h3>
+      <p class="text-muted">{{ user.email }}</p>
+
+      <!-- Stats -->
+      <div class="row text-center my-3">
+        <div class="col">
+          <h6 class="fw-bold">{{ profile.total_pitches }}</h6>
+          <small class="text-muted">Pitches</small>
+        </div>
+        <div class="col">
+          <h6 class="fw-bold">{{ profile.total_likes_received }}</h6>
+          <small class="text-muted">Likes</small>
+        </div>
+        <div class="col">
+          <h6 class="fw-bold">{{ profile.total_comments }}</h6>
+          <small class="text-muted">Comments</small>
+        </div>
+        <div class="col">
+          <h6 class="fw-bold">
+            {% if profile.average_ai_score %}{{ profile.average_ai_score }}{% else %}-{% endif %}
+          </h6>
+          <small class="text-muted">AI Score</small>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="d-flex justify-content-center gap-2 mb-3">
+        <a href="{% url 'users:edit_profile' %}" class="btn btn-primary btn-sm rounded-pill px-3">Edit</a>
+        <a href="{% url 'users:change_password' %}" class="btn btn-warning btn-sm rounded-pill px-3">Password</a>
+        <a href="{% url 'users:delete_account' %}" class="btn btn-danger btn-sm rounded-pill px-3">Delete</a>
+      </div>
+    </div>
+
+    <!-- User's Pitches -->
+    <div class="mt-4">
+      <h4 class="fw-bold">My Pitches</h4>
+      {% if user_pitches %}
+        {% for pitch in user_pitches %}
+          <div class="card shadow-sm my-3 p-3 text-start">
+            <h5>{{ pitch.title }}</h5>
+            <p class="text-muted">{{ pitch.description|truncatewords:20 }}</p>
+            <div class="d-flex gap-2">
+              <a href="{% url 'pitch_detail' pitch.pk %}" class="btn btn-sm btn-outline-primary">View</a>
+              <form method="post" action="{% url 'delete_pitch' pitch.pk %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+              </form>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <p class="text-muted">You haven’t uploaded any pitches yet.</p>
+      {% endif %}
+    </div>
+
+  </div>
+</div>
+{% endblock %}

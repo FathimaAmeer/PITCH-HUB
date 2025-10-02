@@ -4,14 +4,25 @@
 {% block content %}
 <div class="row justify-content-center">
   <div class="col-md-8 col-lg-6">
-    <div class="card shadow-lg border-0 rounded-3">
-      <div class="card-body p-4">
-        <h2 class="text-center fw-bold mb-4">Upload Your Pitch</h2>
+    <div class="card shadow-lg border-0 rounded-4">
+      <div class="card-body p-5">
         
-        <form method="POST" enctype="multipart/form-data">
+        <h2 class="text-center fw-bold mb-4">🎥 Upload Your Pitch</h2>
+
+        <!-- Success/Error Messages -->
+        {% if messages %}
+          {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+          {% endfor %}
+        {% endif %}
+
+        <!-- Upload Form -->
+        <form method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
           {% csrf_token %}
           
-          <!-- Render each form field with Bootstrap styling -->
           {% for field in form %}
             <div class="mb-3">
               <label class="form-label fw-semibold">{{ field.label }}</label>
@@ -25,7 +36,9 @@
             </div>
           {% endfor %}
 
-          <button type="submit" class="btn btn-success w-100">Upload Pitch</button>
+          <button type="submit" class="btn btn-success w-100 rounded-pill">
+            🚀 Upload Pitch
+          </button>
         </form>
       </div>
     </div>

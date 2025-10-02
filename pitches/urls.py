@@ -7,4 +7,5 @@ urlpatterns = [
     path('<int:pk>/', views.pitch_detail, name='pitch_detail'),
     path('<int:pk>/like/', views.toggle_like, name='toggle_like'),
     path('leaderboard/', views.leaderboard, name='leaderboard'),
+    path('<int:pk>/delete/', views.delete_pitch, name='delete_pitch'),  
 ]

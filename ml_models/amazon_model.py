@@ -3,6 +3,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report
+from sklearn.utils import resample
 import joblib
 
 # Path to random sample
@@ -10,6 +11,26 @@ DATA_PATH = "./ml_data/amazon_sample_random.csv"
 
 # Load dataset
 df = pd.read_csv(DATA_PATH)
+
+# -----------------------------
+# Balance the dataset
+# -----------------------------
+# Split Sports vs others
+df_majority = df[df['category_name'] == "Sports & Outdoors"]
+df_minority = df[df['category_name'] != "Sports & Outdoors"]
+
+# Downsample Sports (reduce from 13k → 2000)
+df_majority_downsampled = resample(
+    df_majority,
+    replace=False,
+    n_samples=2000,
+    random_state=42
+)
+
+# Combine balanced dataset
+df = pd.concat([df_majority_downsampled, df_minority])
+
+print("✅ Balanced category counts:\n", df['category_name'].value_counts().head(20))
 
 # Features and labels
 X = df['title'].astype(str)
@@ -57,8 +78,8 @@ vectorizer = TfidfVectorizer(stop_words="english", max_features=10000)
 X_train_tfidf = vectorizer.fit_transform(X_train)
 X_test_tfidf = vectorizer.transform(X_test)
 
-# Logistic Regression
-model = LogisticRegression(max_iter=300)
+# Logistic Regression (balanced!)
+model = LogisticRegression(max_iter=300, class_weight="balanced")
 model.fit(X_train_tfidf, y_train)
 
 # Evaluate

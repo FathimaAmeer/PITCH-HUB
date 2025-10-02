@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}All Pitches - PitchHub{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+  <h2 class="fw-bold mb-2">All Pitches</h2>
+
+  <div class="d-flex align-items-center">
+    <!-- 🔹 Category Dropdown Filter -->
+    <form method="get" action="{% url 'pitch_list' %}" class="d-flex me-3">
+      <select name="q" class="form-select form-select-sm me-2">
+        <option value="">-- All Categories --</option>
+        {% for cat in categories %}
+          <option value="{{ cat }}" {% if query == cat %}selected{% endif %}>{{ cat }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+    </form>
+
+    <!-- Leaderboard + Upload Buttons -->
+    <a href="{% url 'leaderboard' %}" class="btn btn-outline-primary btn-sm me-2">
+      🏆 View Leaderboard
+    </a>
+    <a href="{% url 'create_pitch' %}" class="btn btn-success btn-sm">
+      ➕ Upload New Pitch
+    </a>
+  </div>
+</div>
+
+<div class="row">
+  {% if pitches %}
+    {% for pitch in pitches %}
+    <div class="col-md-6 col-lg-4 mb-4">
+      <div class="card h-100 shadow-sm border-0">
+
+        <!-- 🔹 Thumbnail or Video Badge -->
+        {% if pitch.video %}
+          <a href="{% url 'pitch_detail' pitch.pk %}" class="position-relative d-block">
+            {% if pitch.thumbnail %}
+              <img src="{{ pitch.thumbnail.url }}" class="card-img-top" alt="{{ pitch.title }}">
+            {% else %}
+              <img src="{% static 'img/default_thumbnail.png' %}" class="card-img-top" alt="default thumbnail">
+            {% endif %}
+            <span class="position-absolute bottom-0 end-0 m-2 badge bg-dark">🎥 Video</span>
+          </a>
+        {% elif pitch.thumbnail %}
+          <img src="{{ pitch.thumbnail.url }}" class="card-img-top" alt="{{ pitch.title }}">
+        {% else %}
+          <img src="{% static 'img/default_thumbnail.png' %}" class="card-img-top" alt="default thumbnail">
+        {% endif %}
+
+        <div class="card-body">
+          <!-- Title -->
+          <h5 class="card-title">
+            <a href="{% url 'pitch_detail' pitch.pk %}" class="text-decoration-none">
+              {{ pitch.title }}
+            </a>
+          </h5>
+
+          <!-- Description -->
+          <p class="card-text text-muted">{{ pitch.description|truncatewords:20 }}</p>
+
+          <!-- Category -->
+          {% if pitch.category %}
+            <p class="mb-1">
+              <span class="text-warning">📂</span>
+              <strong>Category:</strong> {{ pitch.category }}
+            </p>
+          {% endif %}
+
+          <!-- Scores -->
+          <p class="small text-muted">
+            <strong>AI:</strong>
+            {% if pitch.ai_score %}
+              <span class="badge bg-warning text-dark">{{ pitch.ai_score|floatformat:2 }}</span>
+            {% else %}
+              -
+            {% endif %}
+
+            <strong>Human:</strong>
+            {% if pitch.human_score %}
+              <span class="badge bg-success">{{ pitch.human_score|floatformat:2 }}</span>
+            {% else %}
+              -
+            {% endif %}
+          </p>
+
+          <!-- Meta -->
+          <p class="small text-muted mb-2">
+            By <strong>{{ pitch.user.username }}</strong> on {{ pitch.created_at|date:"M d, Y" }}
+          </p>
+
+          <!-- Like/Unlike -->
+          <div class="d-flex align-items-center">
+            <form action="{% url 'toggle_like' pitch.pk %}" method="post" class="me-2">
+              {% csrf_token %}
+              {% if user.is_authenticated %}
+                {% if user in pitch.likes.all %}
+                  <button type="submit" class="btn btn-sm btn-outline-danger">💔 Unlike</button>
+                {% else %}
+                  <button type="submit" class="btn btn-sm btn-outline-primary">❤️ Like</button>
+                {% endif %}
+              {% else %}
+                <a href="{% url 'login' %}?next={% url 'pitch_list' %}" class="btn btn-sm btn-outline-secondary">
+                  Login to like
+                </a>
+              {% endif %}
+            </form>
+            <span class="text-muted">
+              {{ pitch.likes_count }} like{{ pitch.likes_count|pluralize }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <p class="text-center text-muted">No pitches uploaded yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Delete Pitch - PitchHub{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="card shadow-sm p-4 text-center">
+    <h3 class="mb-3">Are you sure you want to delete this pitch?</h3>
+    <p class="text-muted">This action cannot be undone.</p>
+
+    <h5 class="fw-bold">{{ pitch.title }}</h5>
+    <p>{{ pitch.description|truncatewords:25 }}</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger px-4">Yes, Delete</button>
+      <a href="{% url 'users:profile' %}" class="btn btn-secondary px-4">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

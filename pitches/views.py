@@ -36,6 +36,10 @@ def create_pitch(request):
             )
 
             pitch.save()
+
+            # ✅ Success notification
+            messages.success(request, "✅ Your pitch has been uploaded successfully!")
+
             return redirect('pitch_list')
     else:
         form = PitchForm()
@@ -43,11 +47,23 @@ def create_pitch(request):
 
 
 # -------------------------
-# List all Pitches
+# List all Pitches (with Category Filter)
 # -------------------------
 def pitch_list(request):
+    query = request.GET.get('q')  # selected category
     pitches = Pitch.objects.all().order_by('-created_at')
-    return render(request, 'pitches/pitch_list.html', {'pitches': pitches})
+
+    if query:
+        pitches = pitches.filter(category__iexact=query)  # filter exact category
+
+    # get unique categories for dropdown
+    categories = Pitch.objects.values_list('category', flat=True).distinct()
+
+    return render(request, 'pitches/pitch_list.html', {
+        'pitches': pitches,
+        'query': query,
+        'categories': categories,
+    })
 
 
 # -------------------------
@@ -128,7 +144,6 @@ def pitch_detail(request, pk):
 
 
 # -------------------------
-# -------------------------
 # Leaderboard
 # -------------------------
 def leaderboard(request):
@@ -164,3 +179,14 @@ def leaderboard(request):
         'top_3': top_3,
         'page_obj': page_obj
     })
+# -------------------------
+# Delete a Pitch (Owner only)
+# -------------------------
+@login_required
+def delete_pitch(request, pk):
+    pitch = get_object_or_404(Pitch, pk=pk, user=request.user)  # ensures only owner can delete
+    if request.method == "POST":
+        pitch.delete()
+        messages.success(request, "🗑️ Your pitch was deleted successfully!")
+        return redirect("users:profile")
+    return render(request, "pitches/confirm_delete_pitch.html", {"pitch": pitch})

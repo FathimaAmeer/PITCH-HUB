@@ -80,3 +80,13 @@ def delete_account(request):
         messages.success(request, "🗑️ Your account has been deleted successfully.")
         return redirect('home')  # homepage after deletion
     return render(request, 'users/delete_account.html')
+
+@login_required
+def profile(request):
+    """Profile page with stats + user's pitches."""
+    profile = Profile.objects.get(user=request.user)
+    user_pitches = request.user.pitches.all().order_by("-created_at")  # ✅ all pitches uploaded by user
+    return render(request, 'users/profile.html', {
+        'profile': profile,
+        'user_pitches': user_pitches
+    })
